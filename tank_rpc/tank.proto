@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package tankgame;
+
+service TankService {
+  // Người chơi tham gia trận đấu
+  rpc JoinGame (JoinRequest) returns (JoinResponse);
+  // Gửi hành động di chuyển hoặc bắn
+  rpc SendAction (ActionRequest) returns (ActionResponse);
+  // Lấy toàn bộ trạng thái game hiện tại (tọa độ tăng, đạn, bản đồ)
+  rpc GetState (Empty) returns (GameState);
+}
+
+message Empty {}
+
+message JoinRequest {
+  string name = 1;
+}
+
+message JoinResponse {
+  string player_id = 1;
+  int32 map_width = 2;
+  int32 map_height = 3;
+}
+
+message ActionRequest {
+  string player_id = 1;
+  string action = 2; // "UP", "DOWN", "LEFT", "RIGHT", "SHOOT"
+}
+
+message ActionResponse {
+  bool success = 1;
+}
+
+message Tank {
+  string id = 1;
+  float x = 2;
+  float y = 3;
+  string direction = 4; // "UP", "DOWN", "LEFT", "RIGHT"
+  int32 hp = 5;
+  int32 color_id = 6;
+}
+
+message Bullet {
+  float x = 1;
+  float y = 2;
+  string direction = 3;
+}
+
+message GameState {
+  repeated Tank tanks = 1;
+  repeated Bullet bullets = 2;
+  // Gửi bản đồ dạng chuỗi 1D (ví dụ: 0=đất, 1=gạch, 2=thép, 9=cờ)
+  string map_grid = 3; 
+  bool game_over = 4;
+}
