@@ -3,12 +3,18 @@ syntax = "proto3";
 package tankgame;
 
 service TankService {
-  // Người chơi tham gia trận đấu
+  // Join an active match or lobby
   rpc JoinGame (JoinRequest) returns (JoinResponse);
-  // Gửi hành động di chuyển hoặc bắn
+  // Leave the match gracefully
+  rpc LeaveGame (LeaveRequest) returns (ActionResponse);
+  // Send movement, shooting, or match control action
   rpc SendAction (ActionRequest) returns (ActionResponse);
-  // Lấy toàn bộ trạng thái game hiện tại (tọa độ tăng, đạn, bản đồ)
+  // Unary snapshot of the current game state
   rpc GetState (Empty) returns (GameState);
+  // Server-streaming real-time state updates at server tick rate
+  rpc StreamState (StreamRequest) returns (stream GameState);
+  // Latency / RTT measurement and server clock check
+  rpc Ping (PingRequest) returns (PingResponse);
 }
 
 message Empty {}
@@ -21,36 +27,100 @@ message JoinResponse {
   string player_id = 1;
   int32 map_width = 2;
   int32 map_height = 3;
+  int32 grid_size = 4;
+  int32 tile_size = 5;
+  int32 color_id = 6;
+  string message = 7;
+  bool accepted = 8;
+}
+
+message LeaveRequest {
+  string player_id = 1;
+}
+
+message StreamRequest {
+  string player_id = 1;
 }
 
 message ActionRequest {
   string player_id = 1;
-  string action = 2; // "UP", "DOWN", "LEFT", "RIGHT", "SHOOT"
+  string action = 2; // "UP", "DOWN", "LEFT", "RIGHT", "SHOOT", "START", "RESTART", "NEXT_STAGE", "STAGE_1", "STAGE_2", "STAGE_3"
 }
 
 message ActionResponse {
   bool success = 1;
+  string message = 2;
+}
+
+message PingRequest {
+  string player_id = 1;
+  int64 client_time_ms = 2;
+}
+
+message PingResponse {
+  int64 client_time_ms = 1;
+  int64 server_time_ms = 2;
+  int64 server_tick = 3;
 }
 
 message Tank {
   string id = 1;
-  float x = 2;
-  float y = 3;
-  string direction = 4; // "UP", "DOWN", "LEFT", "RIGHT"
-  int32 hp = 5;
-  int32 color_id = 6;
+  string name = 2;
+  float x = 3;
+  float y = 4;
+  string direction = 5; // "UP", "DOWN", "LEFT", "RIGHT"
+  int32 hp = 6;
+  int32 max_hp = 7;
+  int32 color_id = 8;
+  bool is_enemy = 9;
+  string tank_type = 10; // "player", "basic", "fast", "heavy"
+  int32 score = 11;
+  int32 lives = 12;
+  bool shield_active = 13;
+  bool rapid_fire = 14;
+  bool alive = 15;
+  float respawn_timer = 16;
 }
 
 message Bullet {
-  float x = 1;
-  float y = 2;
-  string direction = 3;
+  string id = 1;
+  string owner_id = 2;
+  bool from_enemy = 3;
+  float x = 4;
+  float y = 5;
+  string direction = 6;
+}
+
+message PowerUp {
+  string id = 1;
+  string kind = 2; // "SHIELD", "RAPID", "HEAL", "FREEZE"
+  float x = 3;
+  float y = 4;
+  float ttl = 5;
+}
+
+message Explosion {
+  string id = 1;
+  float x = 2;
+  float y = 3;
+  string kind = 4; // "brick", "spark", "tank", "flag"
+  float age = 5;
 }
 
 message GameState {
   repeated Tank tanks = 1;
   repeated Bullet bullets = 2;
-  // Gửi bản đồ dạng chuỗi 1D (ví dụ: 0=đất, 1=gạch, 2=thép, 9=cờ)
-  string map_grid = 3; 
-  bool game_over = 4;
+  repeated PowerUp powerups = 3;
+  repeated Explosion explosions = 4;
+  string map_grid = 5; // 15x15 flattened string: 0=empty, 1=brick, 2=steel, 3=water, 4=bush, 8=dead_flag, 9=flag
+  string phase = 6; // "LOBBY", "PLAYING", "STAGE_CLEAR", "VICTORY", "GAME_OVER"
+  bool game_over = 7;
+  int32 stage = 8;
+  int32 total_stages = 9;
+  int32 enemies_remaining = 10;
+  bool flag_alive = 11;
+  float freeze_timer = 12;
+  int64 server_tick = 13;
+  float stage_timer = 14;
+  string status_message = 15;
 }
