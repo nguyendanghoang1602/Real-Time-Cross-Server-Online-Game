@@ -39,6 +39,11 @@ class TankServiceStub:
                 request_serializer=tank__pb2.JoinRequest.SerializeToString,
                 response_deserializer=tank__pb2.JoinResponse.FromString,
                 _registered_method=True)
+        self.LeaveGame = channel.unary_unary(
+                '/tankgame.TankService/LeaveGame',
+                request_serializer=tank__pb2.LeaveRequest.SerializeToString,
+                response_deserializer=tank__pb2.ActionResponse.FromString,
+                _registered_method=True)
         self.SendAction = channel.unary_unary(
                 '/tankgame.TankService/SendAction',
                 request_serializer=tank__pb2.ActionRequest.SerializeToString,
@@ -49,27 +54,58 @@ class TankServiceStub:
                 request_serializer=tank__pb2.Empty.SerializeToString,
                 response_deserializer=tank__pb2.GameState.FromString,
                 _registered_method=True)
+        self.StreamState = channel.unary_stream(
+                '/tankgame.TankService/StreamState',
+                request_serializer=tank__pb2.StreamRequest.SerializeToString,
+                response_deserializer=tank__pb2.GameState.FromString,
+                _registered_method=True)
+        self.Ping = channel.unary_unary(
+                '/tankgame.TankService/Ping',
+                request_serializer=tank__pb2.PingRequest.SerializeToString,
+                response_deserializer=tank__pb2.PingResponse.FromString,
+                _registered_method=True)
 
 
 class TankServiceServicer:
     """Missing associated documentation comment in .proto file."""
 
     def JoinGame(self, request, context):
-        """Người chơi tham gia trận đấu
+        """Join an active match or lobby
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def LeaveGame(self, request, context):
+        """Leave the match gracefully
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
     def SendAction(self, request, context):
-        """Gửi hành động di chuyển hoặc bắn
+        """Send movement, shooting, or match control action
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
     def GetState(self, request, context):
-        """Lấy toàn bộ trạng thái game hiện tại (tọa độ tăng, đạn, bản đồ)
+        """Unary snapshot of the current game state
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def StreamState(self, request, context):
+        """Server-streaming real-time state updates at server tick rate
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Ping(self, request, context):
+        """Latency / RTT measurement and server clock check
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -83,6 +119,11 @@ def add_TankServiceServicer_to_server(servicer, server):
                     request_deserializer=tank__pb2.JoinRequest.FromString,
                     response_serializer=tank__pb2.JoinResponse.SerializeToString,
             ),
+            'LeaveGame': grpc.unary_unary_rpc_method_handler(
+                    servicer.LeaveGame,
+                    request_deserializer=tank__pb2.LeaveRequest.FromString,
+                    response_serializer=tank__pb2.ActionResponse.SerializeToString,
+            ),
             'SendAction': grpc.unary_unary_rpc_method_handler(
                     servicer.SendAction,
                     request_deserializer=tank__pb2.ActionRequest.FromString,
@@ -92,6 +133,16 @@ def add_TankServiceServicer_to_server(servicer, server):
                     servicer.GetState,
                     request_deserializer=tank__pb2.Empty.FromString,
                     response_serializer=tank__pb2.GameState.SerializeToString,
+            ),
+            'StreamState': grpc.unary_stream_rpc_method_handler(
+                    servicer.StreamState,
+                    request_deserializer=tank__pb2.StreamRequest.FromString,
+                    response_serializer=tank__pb2.GameState.SerializeToString,
+            ),
+            'Ping': grpc.unary_unary_rpc_method_handler(
+                    servicer.Ping,
+                    request_deserializer=tank__pb2.PingRequest.FromString,
+                    response_serializer=tank__pb2.PingResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -121,6 +172,33 @@ class TankService:
             '/tankgame.TankService/JoinGame',
             tank__pb2.JoinRequest.SerializeToString,
             tank__pb2.JoinResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def LeaveGame(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/tankgame.TankService/LeaveGame',
+            tank__pb2.LeaveRequest.SerializeToString,
+            tank__pb2.ActionResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -175,6 +253,60 @@ class TankService:
             '/tankgame.TankService/GetState',
             tank__pb2.Empty.SerializeToString,
             tank__pb2.GameState.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def StreamState(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_stream(
+            request,
+            target,
+            '/tankgame.TankService/StreamState',
+            tank__pb2.StreamRequest.SerializeToString,
+            tank__pb2.GameState.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Ping(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/tankgame.TankService/Ping',
+            tank__pb2.PingRequest.SerializeToString,
+            tank__pb2.PingResponse.FromString,
             options,
             channel_credentials,
             insecure,

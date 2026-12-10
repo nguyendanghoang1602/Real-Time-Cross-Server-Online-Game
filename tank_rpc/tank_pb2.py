@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\ntank.proto\x12\x08tankgame\"\x07\n\x05\x45mpty\"\x1b\n\x0bJoinRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\"H\n\x0cJoinResponse\x12\x11\n\tplayer_id\x18\x01 \x01(\t\x12\x11\n\tmap_width\x18\x02 \x01(\x05\x12\x12\n\nmap_height\x18\x03 \x01(\x05\"2\n\rActionRequest\x12\x11\n\tplayer_id\x18\x01 \x01(\t\x12\x0e\n\x06\x61\x63tion\x18\x02 \x01(\t\"!\n\x0e\x41\x63tionResponse\x12\x0f\n\x07success\x18\x01 \x01(\x08\"Y\n\x04Tank\x12\n\n\x02id\x18\x01 \x01(\t\x12\t\n\x01x\x18\x02 \x01(\x02\x12\t\n\x01y\x18\x03 \x01(\x02\x12\x11\n\tdirection\x18\x04 \x01(\t\x12\n\n\x02hp\x18\x05 \x01(\x05\x12\x10\n\x08\x63olor_id\x18\x06 \x01(\x05\"1\n\x06\x42ullet\x12\t\n\x01x\x18\x01 \x01(\x02\x12\t\n\x01y\x18\x02 \x01(\x02\x12\x11\n\tdirection\x18\x03 \x01(\t\"r\n\tGameState\x12\x1d\n\x05tanks\x18\x01 \x03(\x0b\x32\x0e.tankgame.Tank\x12!\n\x07\x62ullets\x18\x02 \x03(\x0b\x32\x10.tankgame.Bullet\x12\x10\n\x08map_grid\x18\x03 \x01(\t\x12\x11\n\tgame_over\x18\x04 \x01(\x08\x32\xbb\x01\n\x0bTankService\x12\x39\n\x08JoinGame\x12\x15.tankgame.JoinRequest\x1a\x16.tankgame.JoinResponse\x12?\n\nSendAction\x12\x17.tankgame.ActionRequest\x1a\x18.tankgame.ActionResponse\x12\x30\n\x08GetState\x12\x0f.tankgame.Empty\x1a\x13.tankgame.GameStateb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\ntank.proto\x12\x08tankgame\"\x07\n\x05\x45mpty\"\x1b\n\x0bJoinRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\"\xa3\x01\n\x0cJoinResponse\x12\x11\n\tplayer_id\x18\x01 \x01(\t\x12\x11\n\tmap_width\x18\x02 \x01(\x05\x12\x12\n\nmap_height\x18\x03 \x01(\x05\x12\x11\n\tgrid_size\x18\x04 \x01(\x05\x12\x11\n\ttile_size\x18\x05 \x01(\x05\x12\x10\n\x08\x63olor_id\x18\x06 \x01(\x05\x12\x0f\n\x07message\x18\x07 \x01(\t\x12\x10\n\x08\x61\x63\x63\x65pted\x18\x08 \x01(\x08\"!\n\x0cLeaveRequest\x12\x11\n\tplayer_id\x18\x01 \x01(\t\"\"\n\rStreamRequest\x12\x11\n\tplayer_id\x18\x01 \x01(\t\"2\n\rActionRequest\x12\x11\n\tplayer_id\x18\x01 \x01(\t\x12\x0e\n\x06\x61\x63tion\x18\x02 \x01(\t\"2\n\x0e\x41\x63tionResponse\x12\x0f\n\x07success\x18\x01 \x01(\x08\x12\x0f\n\x07message\x18\x02 \x01(\t\"8\n\x0bPingRequest\x12\x11\n\tplayer_id\x18\x01 \x01(\t\x12\x16\n\x0e\x63lient_time_ms\x18\x02 \x01(\x03\"S\n\x0cPingResponse\x12\x16\n\x0e\x63lient_time_ms\x18\x01 \x01(\x03\x12\x16\n\x0eserver_time_ms\x18\x02 \x01(\x03\x12\x13\n\x0bserver_tick\x18\x03 \x01(\x03\"\x8b\x02\n\x04Tank\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\t\n\x01x\x18\x03 \x01(\x02\x12\t\n\x01y\x18\x04 \x01(\x02\x12\x11\n\tdirection\x18\x05 \x01(\t\x12\n\n\x02hp\x18\x06 \x01(\x05\x12\x0e\n\x06max_hp\x18\x07 \x01(\x05\x12\x10\n\x08\x63olor_id\x18\x08 \x01(\x05\x12\x10\n\x08is_enemy\x18\t \x01(\x08\x12\x11\n\ttank_type\x18\n \x01(\t\x12\r\n\x05score\x18\x0b \x01(\x05\x12\r\n\x05lives\x18\x0c \x01(\x05\x12\x15\n\rshield_active\x18\r \x01(\x08\x12\x12\n\nrapid_fire\x18\x0e \x01(\x08\x12\r\n\x05\x61live\x18\x0f \x01(\x08\x12\x15\n\rrespawn_timer\x18\x10 \x01(\x02\"c\n\x06\x42ullet\x12\n\n\x02id\x18\x01 \x01(\t\x12\x10\n\x08owner_id\x18\x02 \x01(\t\x12\x12\n\nfrom_enemy\x18\x03 \x01(\x08\x12\t\n\x01x\x18\x04 \x01(\x02\x12\t\n\x01y\x18\x05 \x01(\x02\x12\x11\n\tdirection\x18\x06 \x01(\t\"F\n\x07PowerUp\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04kind\x18\x02 \x01(\t\x12\t\n\x01x\x18\x03 \x01(\x02\x12\t\n\x01y\x18\x04 \x01(\x02\x12\x0b\n\x03ttl\x18\x05 \x01(\x02\"H\n\tExplosion\x12\n\n\x02id\x18\x01 \x01(\t\x12\t\n\x01x\x18\x02 \x01(\x02\x12\t\n\x01y\x18\x03 \x01(\x02\x12\x0c\n\x04kind\x18\x04 \x01(\t\x12\x0b\n\x03\x61ge\x18\x05 \x01(\x02\"\xfb\x02\n\tGameState\x12\x1d\n\x05tanks\x18\x01 \x03(\x0b\x32\x0e.tankgame.Tank\x12!\n\x07\x62ullets\x18\x02 \x03(\x0b\x32\x10.tankgame.Bullet\x12#\n\x08powerups\x18\x03 \x03(\x0b\x32\x11.tankgame.PowerUp\x12\'\n\nexplosions\x18\x04 \x03(\x0b\x32\x13.tankgame.Explosion\x12\x10\n\x08map_grid\x18\x05 \x01(\t\x12\r\n\x05phase\x18\x06 \x01(\t\x12\x11\n\tgame_over\x18\x07 \x01(\x08\x12\r\n\x05stage\x18\x08 \x01(\x05\x12\x14\n\x0ctotal_stages\x18\t \x01(\x05\x12\x19\n\x11\x65nemies_remaining\x18\n \x01(\x05\x12\x12\n\nflag_alive\x18\x0b \x01(\x08\x12\x14\n\x0c\x66reeze_timer\x18\x0c \x01(\x02\x12\x13\n\x0bserver_tick\x18\r \x01(\x03\x12\x13\n\x0bstage_timer\x18\x0e \x01(\x02\x12\x16\n\x0estatus_message\x18\x0f \x01(\t2\xf0\x02\n\x0bTankService\x12\x39\n\x08JoinGame\x12\x15.tankgame.JoinRequest\x1a\x16.tankgame.JoinResponse\x12=\n\tLeaveGame\x12\x16.tankgame.LeaveRequest\x1a\x18.tankgame.ActionResponse\x12?\n\nSendAction\x12\x17.tankgame.ActionRequest\x1a\x18.tankgame.ActionResponse\x12\x30\n\x08GetState\x12\x0f.tankgame.Empty\x1a\x13.tankgame.GameState\x12=\n\x0bStreamState\x12\x17.tankgame.StreamRequest\x1a\x13.tankgame.GameState0\x01\x12\x35\n\x04Ping\x12\x15.tankgame.PingRequest\x1a\x16.tankgame.PingResponseb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,18 +35,30 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_EMPTY']._serialized_end=31
   _globals['_JOINREQUEST']._serialized_start=33
   _globals['_JOINREQUEST']._serialized_end=60
-  _globals['_JOINRESPONSE']._serialized_start=62
-  _globals['_JOINRESPONSE']._serialized_end=134
-  _globals['_ACTIONREQUEST']._serialized_start=136
-  _globals['_ACTIONREQUEST']._serialized_end=186
-  _globals['_ACTIONRESPONSE']._serialized_start=188
-  _globals['_ACTIONRESPONSE']._serialized_end=221
-  _globals['_TANK']._serialized_start=223
-  _globals['_TANK']._serialized_end=312
-  _globals['_BULLET']._serialized_start=314
-  _globals['_BULLET']._serialized_end=363
-  _globals['_GAMESTATE']._serialized_start=365
-  _globals['_GAMESTATE']._serialized_end=479
-  _globals['_TANKSERVICE']._serialized_start=482
-  _globals['_TANKSERVICE']._serialized_end=669
+  _globals['_JOINRESPONSE']._serialized_start=63
+  _globals['_JOINRESPONSE']._serialized_end=226
+  _globals['_LEAVEREQUEST']._serialized_start=228
+  _globals['_LEAVEREQUEST']._serialized_end=261
+  _globals['_STREAMREQUEST']._serialized_start=263
+  _globals['_STREAMREQUEST']._serialized_end=297
+  _globals['_ACTIONREQUEST']._serialized_start=299
+  _globals['_ACTIONREQUEST']._serialized_end=349
+  _globals['_ACTIONRESPONSE']._serialized_start=351
+  _globals['_ACTIONRESPONSE']._serialized_end=401
+  _globals['_PINGREQUEST']._serialized_start=403
+  _globals['_PINGREQUEST']._serialized_end=459
+  _globals['_PINGRESPONSE']._serialized_start=461
+  _globals['_PINGRESPONSE']._serialized_end=544
+  _globals['_TANK']._serialized_start=547
+  _globals['_TANK']._serialized_end=814
+  _globals['_BULLET']._serialized_start=816
+  _globals['_BULLET']._serialized_end=915
+  _globals['_POWERUP']._serialized_start=917
+  _globals['_POWERUP']._serialized_end=987
+  _globals['_EXPLOSION']._serialized_start=989
+  _globals['_EXPLOSION']._serialized_end=1061
+  _globals['_GAMESTATE']._serialized_start=1064
+  _globals['_GAMESTATE']._serialized_end=1443
+  _globals['_TANKSERVICE']._serialized_start=1446
+  _globals['_TANKSERVICE']._serialized_end=1814
 # @@protoc_insertion_point(module_scope)

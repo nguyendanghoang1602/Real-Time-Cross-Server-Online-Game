@@ -1,0 +1,4 @@
+grpcio>=1.68.0
+grpcio-tools>=1.68.0
+pygame-ce>=2.5.0
+pytest>=8.0.0
